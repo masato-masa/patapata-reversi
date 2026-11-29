@@ -25,7 +25,7 @@ export interface WConf {
 }
 const R5 = <T>(x: T): T[] => [x, x, x, x, x];
 export const WCONF: WConf[] = [
-  { dirs: R5<DirMode>('a'), goal: 'clear', three: false, sizes: [[4, 4], [4, 4], [5, 4], [5, 5], [5, 5]], pars: [1, 2, 2, 3, 3], walls: [0, 0, 0, 0, 0], locks: [0, 0, 0, 0, 0], fill: 0.55, rate: 0.3, tech: '' },
+  { dirs: R5<DirMode>('a'), goal: 'clear', three: false, sizes: [[4, 4], [5, 4], [5, 4], [5, 5], [5, 5]], pars: [1, 2, 2, 3, 3], walls: [0, 0, 0, 0, 0], locks: [0, 0, 0, 0, 0], fill: 0.55, rate: 0.22, tech: '' },
   { dirs: R5<DirMode>('a'), goal: 'clear', three: false, sizes: [[5, 5], [5, 5], [6, 5], [6, 6], [6, 6]], pars: [2, 3, 3, 4, 4], walls: [0, 0, 0, 0, 0], locks: [0, 0, 0, 0, 0], fill: 0.5, rate: 0.19, tech: 'corner1' },
   { dirs: R5<DirMode>('d'), goal: 'clear', three: false, sizes: [[5, 5], [6, 5], [6, 6], [6, 6], [7, 6]], pars: [3, 3, 4, 4, 5], walls: [0, 0, 0, 0, 0], locks: [0, 0, 0, 0, 0], fill: 0.55, rate: 0.125, tech: '' },
   { dirs: R5<DirMode>('a'), goal: 'clear', three: false, sizes: [[5, 5], [6, 5], [6, 5], [6, 6], [6, 6]], pars: [3, 4, 4, 5, 5], walls: [2, 2, 3, 3, 4], locks: [0, 0, 0, 0, 0], fill: 0.55, rate: 0.09, tech: 'edge1' },

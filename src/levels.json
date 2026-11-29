@@ -4,50 +4,53 @@
   "levels": [
    {
     "id": "1-1",
-    "seed": 2775,
+    "seed": 66,
     "rows": 4,
     "cols": 4,
     "grid": [
-     "o.oo",
-     "..xo",
-     "ox.o",
-     ".oo."
+     ".o..",
+     "ooxx",
+     "oooo",
+     ".o.."
     ],
     "dirs": "a",
     "goal": "clear",
     "marks": [],
     "par": 1,
     "sol": [
-     5
+     3
     ],
-    "sols": 3,
-    "rate": 0.6,
+    "sols": 1,
+    "rate": 0.5,
     "states": 1,
     "tech": [
-     "trap"
+     "trap",
+     "corner1",
+     "edge1"
     ]
    },
    {
     "id": "1-2",
-    "seed": 432,
-    "rows": 4,
+    "seed": 601,
+    "rows": 5,
     "cols": 4,
     "grid": [
-     ".o..",
-     ".xoo",
-     ".x..",
-     "..x."
+     ".oo.",
+     "...o",
+     "o...",
+     "..xx",
+     "o.xo"
     ],
     "dirs": "a",
     "goal": "clear",
     "marks": [],
     "par": 2,
     "sol": [
-     13,
-     15
+     11,
+     17
     ],
-    "sols": 1,
-    "rate": 0.3333333333333333,
+    "sols": 2,
+    "rate": 0.2222222222222222,
     "states": 4,
     "tech": [
      "trap",
@@ -57,27 +60,27 @@
    },
    {
     "id": "1-3",
-    "seed": 2566,
+    "seed": 1107,
     "rows": 5,
     "cols": 4,
     "grid": [
-     "oo.o",
-     ".ox.",
-     "o.o.",
-     "o..x",
-     ".oo."
+     "o.oo",
+     "x.ox",
+     "xxx.",
+     "..oo",
+     "..o."
     ],
     "dirs": "a",
     "goal": "clear",
     "marks": [],
     "par": 2,
     "sol": [
-     11,
-     19
+     12,
+     11
     ],
     "sols": 1,
-    "rate": 0.25,
-    "states": 5,
+    "rate": 0.16666666666666666,
+    "states": 4,
     "tech": [
      "trap",
      "chain",
@@ -86,61 +89,62 @@
    },
    {
     "id": "1-4",
-    "seed": 1682,
+    "seed": 2211,
     "rows": 5,
     "cols": 5,
     "grid": [
-     "o..o.",
-     "..oxx",
-     "o.x..",
-     "o.xxo",
-     ".o..o"
+     ".xxxo",
+     "xooo.",
+     "xooo.",
+     ".x..o",
+     "ox.xo"
     ],
     "dirs": "a",
     "goal": "clear",
     "marks": [],
     "par": 3,
     "sol": [
-     16,
-     4,
-     14
+     0,
+     15,
+     22
     ],
-    "sols": 3,
-    "rate": 0.19444444444444442,
-    "states": 17,
+    "sols": 1,
+    "rate": 0.125,
+    "states": 5,
     "tech": [
      "trap",
-     "chain"
+     "chain",
+     "corner1",
+     "edge1"
     ]
    },
    {
     "id": "1-5",
-    "seed": 1936,
+    "seed": 1232,
     "rows": 5,
     "cols": 5,
     "grid": [
-     ".oo.o",
-     "oxxx.",
-     ".x..o",
-     "oxo.o",
-     ".o..o"
+     "..x..",
+     "ox...",
+     "..xo.",
+     "o..oo",
+     "o...."
     ],
     "dirs": "a",
     "goal": "clear",
     "marks": [],
     "par": 3,
     "sol": [
-     10,
-     12,
-     20
+     11,
+     1,
+     3
     ],
-    "sols": 6,
-    "rate": 0.15,
-    "states": 19,
+    "sols": 1,
+    "rate": 0.1111111111111111,
+    "states": 8,
     "tech": [
      "trap",
-     "chain",
-     "edge1"
+     "chain"
     ]
    }
   ]

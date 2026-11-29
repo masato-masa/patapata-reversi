@@ -2,9 +2,10 @@ import { ALL_LEVELS } from '../levels.ts';
 import { starsOf } from '../logic.ts';
 
 // 他のゲームと被らない接頭辞（patapata:）。クリア・★は面の番号（1-1〜8-5）に付く。
-// 途中のようす（KEY_SAVE）は「ここまでに 置いた マスの順」と 使ったヒントの数。面を作り直したら v を上げて捨てる。
+// 途中のようす（KEY_SAVE）は「ここまでに 置いた マスの順」と 使ったヒントの数。面を作り直したら v を上げて捨てる（v2 = W1 を 作り直した 2026-11-30）。
 const KEY = 'patapata:v1';
-const KEY_SAVE = 'patapata:save:v1';
+const KEY_SAVE = 'patapata:save:v2';
+const KEY_SAVE_OLD = 'patapata:save:v1'; // 面を 作り直したので 捨てる（★・クリアは KEY で 引き継ぐ）
 type Rec = { stars: 1 | 2 | 3 };
 /** 途中のようす。m = ここまでの手 [から, へ]、h = ここまでに 見たヒントの数 */
 export interface Saved {
@@ -50,7 +51,7 @@ const readObj = <T>(key: string): Record<string, T> => {
 
 export class Progress {
   private data: Record<string, Rec> = readObj<Rec>(KEY);
-  private saves: Record<string, Saved> = readObj<Saved>(KEY_SAVE);
+  private saves: Record<string, Saved> = (kv.del(KEY_SAVE_OLD), readObj<Saved>(KEY_SAVE));
 
   private save(): void {
     kv.set(KEY, JSON.stringify(this.data));
@@ -67,8 +68,8 @@ export class Progress {
     return i === 0 || this.isCleared(ALL_LEVELS[i - 1]!.id);
   }
   /** クリアを記録する。★ は多いほうを残す。 */
-  record(id: string, hints: number): number {
-    const s = starsOf(hints);
+  record(id: string, hints: number, extra = 0): number {
+    const s = starsOf(hints, extra);
     this.data[id] = { stars: Math.max(s, this.data[id]?.stars ?? 0) as 1 | 2 | 3 };
     this.save();
     this.dropSave(id);

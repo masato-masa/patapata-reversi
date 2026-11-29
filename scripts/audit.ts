@@ -14,7 +14,7 @@
 //  J 再現      面の seed から 同じ盤・同じ測定値が 作り直せる
 //  K 規模      たどる 盤の数と 時間（遊んでいる間に 止まらない）
 import { readFileSync } from 'node:fs';
-import { Explorer, applyAt, compile, flipsAt, hintFor, isGoal, keyOf, legal, makeRules, rulesOf, stats, type LevelDef } from '../src/logic.ts';
+import { Explorer, SLACK, applyAt, compile, flipsAt, hintFor, isGoal, keyOf, legal, makeRules, rulesOf, starsOf, stats, type LevelDef } from '../src/logic.ts';
 import { mulberry32 } from '../src/rng.ts';
 import { WCONF, make } from './gen-levels.ts';
 
@@ -343,6 +343,7 @@ section('F 詰み検出（A の「解ける」と B が 一致）');
   const N = quick ? 6 : 30;
   let n = 0;
   let unsolv = 0;
+  let slackSaved = 0;
   for (const l of levels) {
     const R = rulesOf(l);
     const ex = new Explorer(R);
@@ -360,11 +361,20 @@ section('F 詰み検出（A の「解ける」と B が 一致）');
       const a = ex.solvable(s, left);
       const bb = reachB(sToB(R, s, l.rows, l.cols), l, left);
       check(a === bb, `${l.id} 詰み判定が 食い違う A=${a} B=${bb}`);
+      // ゆとり（par + SLACK 手まで）でも 同じ
+      const a2 = ex.solvable(s, left + SLACK);
+      const b2 = reachB(sToB(R, s, l.rows, l.cols), l, left + SLACK);
+      check(a2 === b2, `${l.id} ゆとり つきの 詰み判定が 食い違う A=${a2} B=${b2}`);
+      check(!a || a2, `${l.id} par で 解けるのに ゆとりで 解けない`);
       n++;
       if (!a) unsolv++;
+      if (!a && a2) slackSaved++;
     }
   }
-  console.log(`  ${n} 盤を 比べた（解けない盤 ${unsolv}）`);
+  console.log(`  ${n} 盤を 比べた（par では 解けない盤 ${unsolv}・うち ゆとり（+${SLACK} 手）で 救われる盤 ${slackSaved}）`);
+  // ★: ぴったり・ヒントなし = 3 / どちらか 1 つ = 2 / 両方・ヒント 3 回以上 = 1
+  const T: [number, number, number][] = [[0, 0, 3], [1, 0, 2], [2, 0, 2], [3, 0, 1], [0, 1, 2], [0, 2, 2], [1, 1, 1], [3, 2, 1]];
+  for (const [h, e, want] of T) check(starsOf(h, e) === want, `★ ヒント ${h} ゆとり ${e} → ${starsOf(h, e)}（期待 ${want}）`);
 }
 
 // ---------------------------------------------------------------- G 新要素
@@ -498,7 +508,11 @@ check(maxStates <= 60000, `盤の数が 多すぎる ${maxStates}`);
     hintFor(R, s, l.par, ex, l.sol);
     // 1 手 まちがえた あとの 判定
     const ms = legal(R, s);
-    for (const m of ms.slice(0, 6)) ex.solvable(applyAt(s, m.p, m.flips), l.par - 1);
+    for (const m of ms.slice(0, 6)) {
+      const s1 = applyAt(s, m.p, m.flips);
+      ex.solvable(s1, l.par - 1);
+      ex.solvable(s1, l.par - 1 + SLACK);
+    }
     worst = Math.max(worst, Date.now() - t);
   }
   check(worst < 1500, `ヒント・詰み判定が 遅い ${worst}ms`);

@@ -158,6 +158,25 @@
   }
 }
 
+.stat-extra {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a8651a;
+}
+.stat-extra[hidden] {
+  display: none;
+}
+.dot.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-pulse 1.6s ease-in-out infinite;
+}
+@keyframes dot-pulse {
+  50% {
+    transform: scale(1.22);
+  }
+}
+
 .tool.need {
   animation: pulse 0.9s ease-in-out infinite;
 }
@@ -299,6 +318,7 @@
   .miss-fx,
   .hint-ring,
   .tool.need,
+  .dot.pulse,
   .spark {
     animation: none !important;
   }

@@ -1,5 +1,5 @@
 import { getLevel, nextLevelId, worldIndexOf } from '../../levels.ts';
-import { E, WH, WORLD_TEXT, applyAt, compile, Explorer, flipsAt, hintFor, isGoal, legal, remaining, rulesOf, type Hint } from '../../logic.ts';
+import { E, SLACK, WH, WORLD_TEXT, applyAt, compile, Explorer, flipsAt, hintFor, isGoal, legal, remaining, rulesOf, type Hint } from '../../logic.ts';
 import { starPath, stoneSvg } from '../art.ts';
 import { iconBack, iconGear, iconHelp, iconHint, iconReset, iconUndo } from '../icons.ts';
 import { openHelpSheet, openSettingsSheet } from '../sheets.ts';
@@ -44,6 +44,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const initial = compile(level);
   const three = level.grid.some((r) => r.includes('y'));
   const isMark = level.goal === 'mark';
+  const teachDots = level.id === '1-1'; // 最初の 1 面だけ、置ける マスが ゆっくり ふくらむ
   const markSet = new Set(level.marks);
 
   // ---- 状態 ----
@@ -58,10 +59,13 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   let hintTimer = 0;
   let noteTimer = 0;
   let overlayTimer = 0;
-  let stuckNow = false;
+  let stuckNow = false; // もう そろえられない
+  let softNow = false; // ぴったり（par）では とどかないが、ゆとりの 手数なら まだ とどく
   const timers = new Set<number>();
   let t = 60;
-  const left = (): number => level.par - moves.length;
+  const limit = level.par + SLACK;
+  const left = (): number => limit - moves.length; // 打てる 手の のこり（ゆとり こみ）
+  const parLeft = (): number => Math.max(0, level.par - moves.length);
   const later = (fn: () => void, ms: number): void => {
     const id = window.setTimeout(() => {
       timers.delete(id);
@@ -83,7 +87,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           </div>
         </div>
         <div class="status-bar">
-          <span class="stat"><span class="stat-label">てすう</span><span class="stat-num left-n">0</span><span class="stat-label">/ ${level.par}</span></span>
+          <span class="stat"><span class="stat-label">てすう</span><span class="stat-num left-n">0</span><span class="stat-label">/ ${level.par}</span><span class="stat-extra" hidden></span></span>
           <span class="stat"><span class="stat-label">${isMark ? '☆ あと' : 'くろ'}</span><span class="stat-num rest-n">0</span><span class="stat-label">${isMark ? 'こ' : '匹'}</span></span>
         </div>
       </header>
@@ -128,6 +132,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const gDots = mk('g', { class: 'l-dots', 'pointer-events': 'none' }, board);
   const gSt = mk('g', { class: 'l-st', 'pointer-events': 'none' }, board);
   const gTop = mk('g', { class: 'l-top', 'pointer-events': 'none' }, board);
+  const gPv = mk('g', { class: 'l-pv', 'pointer-events': 'none' }, board);
   const gFx = mk('g', { class: 'l-fx', 'pointer-events': 'none' }, board);
   const els = new Map<number, StEl>();
   const px = (i: number): number => (i % cols) * t;
@@ -213,9 +218,24 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     gDots.replaceChildren();
     if (cleared || left() <= 0) return;
     for (const m of legal(R, s)) {
-      mk('circle', { cx: cx(m.p), cy: cy(m.p), r: Math.max(5, t * 0.16), fill: '#735056', 'fill-opacity': 0.2 }, gDots);
-      mk('circle', { cx: cx(m.p), cy: cy(m.p), r: Math.max(8, t * 0.27), fill: 'none', stroke: '#735056', 'stroke-opacity': 0.16, 'stroke-width': 2 }, gDots);
+      const g = mk('g', { class: teachDots ? 'dot pulse' : 'dot' }, gDots);
+      mk('circle', { cx: cx(m.p), cy: cy(m.p), r: Math.max(5, t * 0.16), fill: '#735056', 'fill-opacity': 0.3 }, g);
+      mk('circle', { cx: cx(m.p), cy: cy(m.p), r: Math.max(8, t * 0.27), fill: 'none', stroke: '#735056', 'stroke-opacity': 0.26, 'stroke-width': 2 }, g);
     }
+  };
+  /** 置く前の 予告: しろが 置かれる マス（うすい しろ）と、ひっくり返る ねこ（実線の わく）。指を 置いている あいだ / マウスを のせている あいだ だけ */
+  let pvCell = -1;
+  const preview = (cell: number): void => {
+    if (cell === pvCell) return;
+    pvCell = cell;
+    gPv.replaceChildren();
+    if (cell < 0 || cleared || left() <= 0 || s[cell] !== E) return;
+    const fl = flipsAt(R, s, cell);
+    if (!fl.length) return;
+    const ghost = mk('g', { opacity: 0.5, transform: `translate(${px(cell)} ${py(cell)})` }, gPv);
+    ghost.innerHTML = faceHtml(WH);
+    const r = Math.max(5, t * 0.18);
+    for (const f of fl) mk('rect', { x: px(f) + 2.5, y: py(f) + 2.5, width: t - 5, height: t - 5, rx: r, fill: '#3f8f7b', 'fill-opacity': 0.16, stroke: '#2f7a67', 'stroke-width': 3 }, gPv);
   };
   const drawMarks = (): void => {
     gTop.replaceChildren();
@@ -252,6 +272,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     board.setAttribute('width', String(cols * t));
     board.setAttribute('height', String(rows * t));
     board.setAttribute('viewBox', `0 0 ${cols * t} ${rows * t}`);
+    pvCell = -1;
+    gPv.replaceChildren();
     drawFloor();
     drawDots();
     drawMarks();
@@ -268,10 +290,15 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     if (ms) noteTimer = window.setTimeout(() => setMsg(baseMsg()), ms);
   };
   const refresh = (): void => {
-    q('.left-n').textContent = String(Math.max(0, left()));
+    q('.left-n').textContent = String(parLeft());
+    const ex2 = q('.stat-extra');
+    ex2.hidden = moves.length <= level.par;
+    ex2.textContent = `ゆとり ${Math.max(0, moves.length - level.par)}/${SLACK}`;
     q('.rest-n').textContent = String(remaining(R, s));
     undoBtn.disabled = (undoStack.length === 0 && !stash) || cleared;
     undoBtn.classList.toggle('need', stuckNow && !cleared);
+    pvCell = -1;
+    gPv.replaceChildren();
     drawDots();
     drawMarks();
   };
@@ -281,14 +308,23 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     else deps.store.setProgress(level.id, { m: moves.slice(), h: hintsUsed });
   };
 
-  /** 手数が たりなくなったかを 調べて 知らせる */
+  /** 手数が たりなくなったかを 調べて 穏やかに 知らせる（もう そろえられない = 「もどす」が 光る / ぴったりでは むり = 文だけ） */
   const checkStuck = (announce: boolean): void => {
-    const was = stuckNow;
-    stuckNow = !isGoal(R, s) && (left() <= 0 || !ex.solvable(s, left()));
-    if (stuckNow && (announce || !was)) {
+    const wasStuck = stuckNow;
+    const wasSoft = softNow;
+    if (isGoal(R, s)) {
+      stuckNow = false;
+      softNow = false;
+    } else {
+      stuckNow = left() <= 0 || !ex.solvable(s, left());
+      softNow = !stuckNow && (parLeft() <= 0 || !ex.solvable(s, parLeft()));
+    }
+    if (stuckNow && (announce || !wasStuck)) {
       if (announce) sfx.stuck();
-      setMsg(left() <= 0 ? '手数が なくなったよ。「もどす」で もどろう' : 'この 手数では とどかないよ。「もどす」で もどろう', true);
-    } else if (!stuckNow && was) setMsg(baseMsg());
+      setMsg(left() <= 0 ? '手数を つかいきったよ。「もどす」で ひとつ もどろう' : 'もう そろえられないよ。「もどす」で ひとつ もどろう', true);
+    } else if (softNow && (announce || !wasSoft)) {
+      setMsg(`ぴったりでは とどかないよ。あと ${left()} 手まで OK（★が 1 つ へる）`, true);
+    } else if (!stuckNow && !softNow && (wasStuck || wasSoft)) setMsg(baseMsg());
   };
 
   // ---- クリア ----
@@ -297,7 +333,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     clearHint();
     window.clearTimeout(noteTimer);
     setMsg('');
-    const st = deps.store.record(level.id, hintsUsed);
+    const extra = Math.max(0, moves.length - level.par);
+    const st = deps.store.record(level.id, hintsUsed, extra);
     refresh();
     board.classList.add('solved');
     root.classList.add('is-cleared');
@@ -324,7 +361,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     overlayTimer = window.setTimeout(() => {
       if (disposed) return;
       q('.message-stars').innerHTML = stars(st);
-      q('.message-sub').textContent = hintsUsed ? `ヒント ${hintsUsed} 回` : 'ヒントなし';
+      q('.message-sub').textContent = [hintsUsed ? `ヒント ${hintsUsed} 回` : 'ヒントなし', extra ? `ゆとり ${extra} 手` : 'ぴったり'].join(' ・ ');
       q('.game-message').hidden = false;
     }, noMotion ? 300 : 1500);
   };
@@ -416,20 +453,31 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     if (cell < 0) return;
     ev.preventDefault();
     down = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, cell, moved: false };
+    preview(cell);
   };
   const onMove = (ev: PointerEvent): void => {
-    if (down && ev.pointerId === down.id && Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > TAP_PX) down.moved = true;
+    if (down && ev.pointerId === down.id) {
+      if (Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > TAP_PX) {
+        down.moved = true;
+        preview(-1);
+      }
+    } else if (!down && ev.pointerType === 'mouse') preview(cellAt(ev));
+  };
+  const onLeave = (ev: PointerEvent): void => {
+    if (ev.pointerType === 'mouse' && !down) preview(-1);
   };
   const onUp = (ev: PointerEvent): void => {
     const d = down;
     if (!d || ev.pointerId !== d.id) return;
     down = null;
+    preview(-1);
     if (d.moved) return;
     if (cellAt(ev) !== d.cell) return;
     tapCell(d.cell);
   };
   const onCancel = (ev: PointerEvent): void => {
     if (down && ev.pointerId === down.id) down = null;
+    preview(-1);
   };
 
   const restoreSnap = (sn: Snap): void => {
@@ -440,8 +488,9 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const afterRestore = (): void => {
     reconcile();
     stuckNow = false;
+    softNow = false;
     checkStuck(false);
-    if (!stuckNow) setMsg(baseMsg());
+    if (!stuckNow && !softNow) setMsg(baseMsg());
     refresh();
     persist();
   };
@@ -509,6 +558,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   board.addEventListener('pointermove', onMove);
   board.addEventListener('pointerup', onUp);
   board.addEventListener('pointercancel', onCancel);
+  board.addEventListener('pointerleave', onLeave);
   board.addEventListener('contextmenu', noCtx);
   document.addEventListener('gesturestart', noCtx);
   const ro = new ResizeObserver(() => layout());
@@ -521,7 +571,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     let cur = s;
     const done: number[] = [];
     for (const cell of saved.m) {
-      if (done.length >= level.par || cell < 0 || cell >= n) break;
+      if (done.length >= limit || cell < 0 || cell >= n) break;
       const fl = flipsAt(R, cur, cell);
       if (!fl.length) break;
       undoStack.push({ s: cur.slice(), moves: done.slice() });
@@ -538,7 +588,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   layout();
   checkStuck(false);
   refresh();
-  if (!stuckNow) setMsg(baseMsg());
+  if (!stuckNow && !softNow) setMsg(baseMsg());
 
   return () => {
     disposed = true;

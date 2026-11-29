@@ -227,7 +227,13 @@ export function stats(R: Rules, s0: Uint8Array, par: number, cap = 600000): Stat
 }
 
 // ---------------------------------------------------------------- ヒント
-export const starsOf = (hints: number): 1 | 2 | 3 => (hints === 0 ? 3 : hints <= 2 ? 2 : 1);
+/** ゆとり: par の ほかに もう これだけ 手を 打てる（★ が へる）。でたらめ成功率・最少手数は par ちょうどのまま 測る。 */
+export const SLACK = 2;
+/** ★: ヒントなし・ぴったり（par 手）= 3。ヒント 1〜2 回 / ゆとりを 使った = 1 つ へる。ヒント 3 回以上は 2 つ へる（最低 1） */
+export const starsOf = (hints: number, extra = 0): 1 | 2 | 3 => {
+  const pen = (hints === 0 ? 0 : hints <= 2 ? 1 : 2) + (extra > 0 ? 1 : 0);
+  return Math.max(1, 3 - pen) as 1 | 2 | 3;
+};
 
 export type Hint =
   | { kind: 'done' }
@@ -241,10 +247,10 @@ export const isEdge = (R: Rules, p: number): boolean => p % R.cols === 0 || p % 
 export function hintFor(R: Rules, s: Uint8Array, left: number, ex: Explorer, sol?: number[]): Hint {
   if (isGoal(R, s)) return { kind: 'done' };
   const d = left > 0 ? ex.dist(s, left) : -1;
-  if (d < 0) return { kind: 'stuck', text: 'この 手数では 目的に とどかないよ。「もどす」で もどろう' };
+  if (d < 0) return { kind: 'stuck', text: 'もう そろえられないよ。「もどす」で ひとつ もどろう' };
   const ms = legal(R, s);
   const good = ms.filter((m) => ex.win(applyAt(s, m.p, m.flips), d - 1));
-  if (!good.length) return { kind: 'stuck', text: 'この 手数では 目的に とどかないよ。「もどす」で もどろう' };
+  if (!good.length) return { kind: 'stuck', text: 'もう そろえられないよ。「もどす」で ひとつ もどろう' };
   const pick = good.find((m) => sol?.[0] === m.p) ?? good[0]!;
   const name = isCorner(R, pick.p) ? 'かど' : isEdge(R, pick.p) ? 'はし' : 'まんなか';
   const trap = good.length < ms.length;
@@ -253,7 +259,7 @@ export function hintFor(R: Rules, s: Uint8Array, left: number, ex: Explorer, sol
     p: pick.p,
     flips: pick.flips,
     name,
-    text: `ここに おくと ${pick.flips.length} こ ひっくり返る${trap ? '。ほかの 手では 手数が たりなくなるよ' : ''}`,
+    text: `ここに おくと ${pick.flips.length} こ ひっくり返る${trap ? '。ほかの 手では 手数が ふえるよ' : ''}`,
   };
 }
 
