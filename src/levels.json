@@ -1,0 +1,1357 @@
+[
+ {
+  "name": "はさむ",
+  "levels": [
+   {
+    "id": "1-1",
+    "seed": 2775,
+    "rows": 4,
+    "cols": 4,
+    "grid": [
+     "o.oo",
+     "..xo",
+     "ox.o",
+     ".oo."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 1,
+    "sol": [
+     5
+    ],
+    "sols": 3,
+    "rate": 0.6,
+    "states": 1,
+    "tech": [
+     "trap"
+    ]
+   },
+   {
+    "id": "1-2",
+    "seed": 432,
+    "rows": 4,
+    "cols": 4,
+    "grid": [
+     ".o..",
+     ".xoo",
+     ".x..",
+     "..x."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 2,
+    "sol": [
+     13,
+     15
+    ],
+    "sols": 1,
+    "rate": 0.3333333333333333,
+    "states": 4,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "1-3",
+    "seed": 2566,
+    "rows": 5,
+    "cols": 4,
+    "grid": [
+     "oo.o",
+     ".ox.",
+     "o.o.",
+     "o..x",
+     ".oo."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 2,
+    "sol": [
+     11,
+     19
+    ],
+    "sols": 1,
+    "rate": 0.25,
+    "states": 5,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "1-4",
+    "seed": 1682,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     "o..o.",
+     "..oxx",
+     "o.x..",
+     "o.xxo",
+     ".o..o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     16,
+     4,
+     14
+    ],
+    "sols": 3,
+    "rate": 0.19444444444444442,
+    "states": 17,
+    "tech": [
+     "trap",
+     "chain"
+    ]
+   },
+   {
+    "id": "1-5",
+    "seed": 1936,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     ".oo.o",
+     "oxxx.",
+     ".x..o",
+     "oxo.o",
+     ".o..o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     10,
+     12,
+     20
+    ],
+    "sols": 6,
+    "rate": 0.15,
+    "states": 19,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "かど",
+  "levels": [
+   {
+    "id": "2-1",
+    "seed": 1616,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     "o.oo.",
+     ".oo..",
+     "..o..",
+     "xx...",
+     ".o.oo"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 2,
+    "sol": [
+     20,
+     10
+    ],
+    "sols": 1,
+    "rate": 0.5,
+    "states": 3,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "2-2",
+    "seed": 3498,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     ".x...",
+     "x..oo",
+     "oxoxo",
+     ".....",
+     "o.o.o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     0,
+     2,
+     17
+    ],
+    "sols": 2,
+    "rate": 0.16666666666666666,
+    "states": 8,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "2-3",
+    "seed": 3088,
+    "rows": 6,
+    "cols": 5,
+    "grid": [
+     ".....",
+     ".x...",
+     "..ox.",
+     "o..x.",
+     "..x..",
+     "....o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     0,
+     14,
+     26
+    ],
+    "sols": 3,
+    "rate": 0.16666666666666666,
+    "states": 11,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "2-4",
+    "seed": 4449,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     ".oxxx.",
+     "ooo.xx",
+     "......",
+     "o.xo.o",
+     ".x.ox.",
+     ".o.o.o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     5,
+     17,
+     19,
+     29
+    ],
+    "sols": 12,
+    "rate": 0.11111111111111112,
+    "states": 49,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "2-5",
+    "seed": 442,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     ".xxxoo",
+     "oo..oo",
+     ".x....",
+     "ooxox.",
+     ".oox.x",
+     "......"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     0,
+     23,
+     34,
+     35
+    ],
+    "sols": 12,
+    "rate": 0.09183673469387754,
+    "states": 107,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ななめ",
+  "levels": [
+   {
+    "id": "3-1",
+    "seed": 400,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     "...oo",
+     "o.xx.",
+     "o..xo",
+     "...x.",
+     "o..oo"
+    ],
+    "dirs": "d",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     11,
+     12,
+     19
+    ],
+    "sols": 3,
+    "rate": 0.3333333333333333,
+    "states": 12,
+    "tech": [
+     "trap",
+     "chain"
+    ]
+   },
+   {
+    "id": "3-2",
+    "seed": 393,
+    "rows": 6,
+    "cols": 5,
+    "grid": [
+     "...o.",
+     "oxoo.",
+     "oxxo.",
+     "o.xxo",
+     "oxo.o",
+     "..o.o"
+    ],
+    "dirs": "d",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     0,
+     23,
+     25
+    ],
+    "sols": 3,
+    "rate": 0.125,
+    "states": 21,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "3-3",
+    "seed": 76,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     ".o..oo",
+     "..oo.o",
+     "oxxooo",
+     ".oox..",
+     ".x.ox.",
+     "oo.oo."
+    ],
+    "dirs": "d",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     18,
+     23,
+     7,
+     32
+    ],
+    "sols": 6,
+    "rate": 0.125,
+    "states": 26,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "3-4",
+    "seed": 470,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     ".oo..o",
+     ".o.o.o",
+     ".o.xxo",
+     ".xxxo.",
+     ".x..oo",
+     ".oo.o."
+    ],
+    "dirs": "d",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     8,
+     26,
+     12,
+     30
+    ],
+    "sols": 12,
+    "rate": 0.07407407407407407,
+    "states": 66,
+    "tech": [
+     "trap",
+     "chain"
+    ]
+   },
+   {
+    "id": "3-5",
+    "seed": 826,
+    "rows": 7,
+    "cols": 6,
+    "grid": [
+     "..oo..",
+     "...xx.",
+     "oxo..o",
+     ".xoxxo",
+     ".....o",
+     ".o.ooo",
+     ".o..oo"
+    ],
+    "dirs": "d",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     6,
+     15,
+     5,
+     16,
+     26
+    ],
+    "sols": 60,
+    "rate": 0.06666666666666667,
+    "states": 128,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "かべ",
+  "levels": [
+   {
+    "id": "4-1",
+    "seed": 788,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     ".xo.o",
+     "xx.xo",
+     ".xx.#",
+     ".xooo",
+     "..#oo"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     20,
+     0,
+     10
+    ],
+    "sols": 2,
+    "rate": 0.2,
+    "states": 22,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "4-2",
+    "seed": 3971,
+    "rows": 6,
+    "cols": 5,
+    "grid": [
+     ".o#.o",
+     "ox.o.",
+     "xxo.o",
+     "..o..",
+     "#.x.x",
+     "o.ox."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     15,
+     29,
+     16,
+     19
+    ],
+    "sols": 8,
+    "rate": 0.08333333333333333,
+    "states": 33,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "4-3",
+    "seed": 2083,
+    "rows": 6,
+    "cols": 5,
+    "grid": [
+     "o..x.",
+     "#o.x.",
+     ".o##o",
+     ".xx..",
+     "x.oxo",
+     "o.ox."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     2,
+     4,
+     29,
+     15
+    ],
+    "sols": 6,
+    "rate": 0.06666666666666667,
+    "states": 59,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "4-4",
+    "seed": 1206,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     ".xx.#o",
+     "....x.",
+     "..ooxo",
+     "o#.x.o",
+     ".o.x.#",
+     "..xo.o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     3,
+     0,
+     28,
+     31,
+     22
+    ],
+    "sols": 39,
+    "rate": 0.06333333333333332,
+    "states": 86,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "4-5",
+    "seed": 1510,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "o....#",
+     "#xxx##",
+     ".ox.oo",
+     "x..o..",
+     "xxx.x.",
+     "ooo.x."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     2,
+     12,
+     20,
+     35,
+     33
+    ],
+    "sols": 60,
+    "rate": 0.047278911564625846,
+    "states": 402,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "かぎ",
+  "levels": [
+   {
+    "id": "5-1",
+    "seed": 468,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     "oo..o",
+     "oxo..",
+     ".....",
+     ".xo.o",
+     ".xxL."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     12,
+     20,
+     24
+    ],
+    "sols": 1,
+    "rate": 0.16666666666666666,
+    "states": 7,
+    "tech": [
+     "trap",
+     "chain"
+    ]
+   },
+   {
+    "id": "5-2",
+    "seed": 4213,
+    "rows": 6,
+    "cols": 5,
+    "grid": [
+     "..oL.",
+     "x.o..",
+     "...Lo",
+     "xx#o.",
+     "oox..",
+     ".xx.."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     10,
+     0,
+     28,
+     25
+    ],
+    "sols": 3,
+    "rate": 0.0625,
+    "states": 27,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "5-3",
+    "seed": 2904,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "L.oo..",
+     "o.xxLx",
+     "oo.ooo",
+     ".#.o.o",
+     ".ox.oo",
+     "o.x.oo"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     5,
+     7,
+     31,
+     33
+    ],
+    "sols": 6,
+    "rate": 0.05555555555555556,
+    "states": 29,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "5-4",
+    "seed": 3352,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "..o.#.",
+     ".LLx..",
+     "xx..oo",
+     "x.Loxx",
+     ".xo#..",
+     "..o.oo"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     24,
+     6,
+     3,
+     15,
+     29
+    ],
+    "sols": 11,
+    "rate": 0.035987654320987654,
+    "states": 31,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "5-5",
+    "seed": 1117,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "o....L",
+     "o..x.o",
+     ".#xxL.",
+     "..o..o",
+     "L..x..",
+     ".x...#"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     2,
+     8,
+     22,
+     32,
+     30
+    ],
+    "sols": 15,
+    "rate": 0.034166666666666665,
+    "states": 73,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "たてよこ",
+  "levels": [
+   {
+    "id": "6-1",
+    "seed": 2368,
+    "rows": 5,
+    "cols": 5,
+    "grid": [
+     "o....",
+     "..xo.",
+     "o.xx.",
+     "..xoo",
+     ".xxo."
+    ],
+    "dirs": "o",
+    "goal": "clear",
+    "marks": [],
+    "par": 3,
+    "sol": [
+     20,
+     2,
+     14
+    ],
+    "sols": 1,
+    "rate": 0.1111111111111111,
+    "states": 9,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "6-2",
+    "seed": 2161,
+    "rows": 6,
+    "cols": 5,
+    "grid": [
+     ".xxo.",
+     ".x#xo",
+     ".x.xo",
+     "..o..",
+     ".xoo.",
+     "ox.oo"
+    ],
+    "dirs": "o",
+    "goal": "clear",
+    "marks": [],
+    "par": 4,
+    "sol": [
+     0,
+     18,
+     27,
+     16
+    ],
+    "sols": 8,
+    "rate": 0.055555555555555546,
+    "states": 36,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "6-3",
+    "seed": 3898,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "o.xooo",
+     "#x....",
+     ".xox..",
+     ".x..#.",
+     "xxoooo",
+     ".x.xLo"
+    ],
+    "dirs": "o",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     16,
+     32,
+     30,
+     1,
+     18
+    ],
+    "sols": 10,
+    "rate": 0.04938271604938271,
+    "states": 36,
+    "tech": [
+     "trap",
+     "chain"
+    ]
+   },
+   {
+    "id": "6-4",
+    "seed": 172,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     ".xx.oo",
+     ".xox.x",
+     "..xoLx",
+     ".xx..x",
+     "ooxoo.",
+     "#...o#"
+    ],
+    "dirs": "o",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     3,
+     0,
+     13,
+     29,
+     32
+    ],
+    "sols": 20,
+    "rate": 0.021388888888888888,
+    "states": 88,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "6-5",
+    "seed": 35,
+    "rows": 7,
+    "cols": 6,
+    "grid": [
+     "o.xo..",
+     "##xx.o",
+     "ox..x#",
+     ".o.ooL",
+     "oxxxx.",
+     "ox..L.",
+     "..o.xo"
+    ],
+    "dirs": "o",
+    "goal": "clear",
+    "marks": [],
+    "par": 6,
+    "sol": [
+     1,
+     14,
+     10,
+     29,
+     32,
+     39
+    ],
+    "sols": 240,
+    "rate": 0.019097222222222224,
+    "states": 462,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ほし",
+  "levels": [
+   {
+    "id": "7-1",
+    "seed": 2471,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "oxoxo.",
+     ".o.ooo",
+     "ooxo..",
+     "ox...x",
+     "oooox.",
+     "ooxox."
+    ],
+    "dirs": "a",
+    "goal": "mark",
+    "marks": [
+     23,
+     28,
+     34
+    ],
+    "par": 3,
+    "sol": [
+     29,
+     17,
+     35
+    ],
+    "sols": 3,
+    "rate": 0.0625,
+    "states": 14,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "7-2",
+    "seed": 2605,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "ooo.xo",
+     "o.o.oo",
+     "..x#x.",
+     "o.xx..",
+     "xxooLo",
+     "o..xx."
+    ],
+    "dirs": "a",
+    "goal": "mark",
+    "marks": [
+     3,
+     7,
+     14,
+     21,
+     32
+    ],
+    "par": 4,
+    "sol": [
+     3,
+     32,
+     35,
+     7
+    ],
+    "sols": 4,
+    "rate": 0.025318287037037035,
+    "states": 30,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "7-3",
+    "seed": 2138,
+    "rows": 7,
+    "cols": 6,
+    "grid": [
+     "ox.xoo",
+     "ooxx#x",
+     ".ooxoo",
+     "..x.ox",
+     "ox#oo.",
+     "o.Lxoo",
+     "ox..x."
+    ],
+    "dirs": "o",
+    "goal": "mark",
+    "marks": [
+     2,
+     9,
+     19,
+     29,
+     37
+    ],
+    "par": 5,
+    "sol": [
+     2,
+     21,
+     19,
+     29,
+     38
+    ],
+    "sols": 20,
+    "rate": 0.020203703703703706,
+    "states": 58,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "7-4",
+    "seed": 1335,
+    "rows": 7,
+    "cols": 6,
+    "grid": [
+     "..#ooo",
+     "xxooxo",
+     ".xo.xx",
+     "oL..xx",
+     "x.o.oo",
+     "o#x.oo",
+     "o.xxLo"
+    ],
+    "dirs": "a",
+    "goal": "mark",
+    "marks": [
+     1,
+     16,
+     27,
+     37,
+     39
+    ],
+    "par": 5,
+    "sol": [
+     12,
+     1,
+     21,
+     37,
+     27
+    ],
+    "sols": 30,
+    "rate": 0.017499999999999998,
+    "states": 84,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "7-5",
+    "seed": 3221,
+    "rows": 7,
+    "cols": 7,
+    "grid": [
+     ".oL#xox",
+     ".xxoo.x",
+     "o.o...o",
+     ".#x#xxo",
+     ".oo..L.",
+     "o.xxoxo",
+     ".o.o.ox"
+    ],
+    "dirs": "d",
+    "goal": "mark",
+    "marks": [
+     8,
+     15,
+     18,
+     31,
+     34,
+     38
+    ],
+    "par": 6,
+    "sol": [
+     0,
+     31,
+     15,
+     46,
+     34,
+     18
+    ],
+    "sols": 60,
+    "rate": 0.007280324074074074,
+    "states": 121,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "みけ",
+  "levels": [
+   {
+    "id": "8-1",
+    "seed": 209,
+    "rows": 6,
+    "cols": 6,
+    "grid": [
+     "ooox.o",
+     "oyy...",
+     "o..xoo",
+     "ooxyoo",
+     ".oo.yo",
+     "ooxx.."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 5,
+    "sol": [
+     4,
+     9,
+     27,
+     34,
+     14
+    ],
+    "sols": 30,
+    "rate": 0.027777777777777773,
+    "states": 174,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "8-2",
+    "seed": 3206,
+    "rows": 7,
+    "cols": 6,
+    "grid": [
+     "oooooo",
+     ".xox.x",
+     "xyxo..",
+     "xx.xx.",
+     "o.#.xo",
+     ".oxoxo",
+     "..o..o"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 6,
+    "sol": [
+     6,
+     17,
+     25,
+     39,
+     16,
+     20
+    ],
+    "sols": 102,
+    "rate": 0.013194444444444446,
+    "states": 797,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "8-3",
+    "seed": 2621,
+    "rows": 7,
+    "cols": 7,
+    "grid": [
+     "o.xo.oo",
+     "o#.....",
+     "#...Lo.",
+     ".xx..o.",
+     "o.yo.o.",
+     ".yyyyx.",
+     "..oo..."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 6,
+    "sol": [
+     1,
+     16,
+     46,
+     42,
+     47,
+     35
+    ],
+    "sols": 60,
+    "rate": 0.010648148148148148,
+    "states": 804,
+    "tech": [
+     "trap",
+     "chain",
+     "edge1"
+    ]
+   },
+   {
+    "id": "8-4",
+    "seed": 3495,
+    "rows": 7,
+    "cols": 7,
+    "grid": [
+     ".oo.ox.",
+     "o.x#yy.",
+     "#..y.xx",
+     "ox.oo..",
+     "oxx..o.",
+     "...ox..",
+     "o.L..o."
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 7,
+    "sol": [
+     6,
+     16,
+     18,
+     23,
+     13,
+     27,
+     31
+    ],
+    "sols": 252,
+    "rate": 0.008172643543013914,
+    "states": 3508,
+    "tech": [
+     "trap",
+     "chain",
+     "corner1",
+     "edge1"
+    ]
+   },
+   {
+    "id": "8-5",
+    "seed": 1792,
+    "rows": 7,
+    "cols": 7,
+    "grid": [
+     ".o....o",
+     "oyyyy..",
+     ".xxoxy#",
+     ".oyy.#o",
+     "#o.L..x",
+     "o..L.x.",
+     "o.o..oo"
+    ],
+    "dirs": "a",
+    "goal": "clear",
+    "marks": [],
+    "par": 8,
+    "sol": [
+     12,
+     25,
+     13,
+     30,
+     0,
+     39,
+     3,
+     41
+    ],
+    "sols": 5789,
+    "rate": 0.005966257860708199,
+    "states": 26422,
+    "tech": [
+     "trap",
+     "chain"
+    ]
+   }
+  ]
+ }
+]
