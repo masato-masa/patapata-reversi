@@ -1,0 +1,35 @@
+{
+  "name": "ぱたぱたリバーシ",
+  "short_name": "ぱたぱた",
+  "start_url": "/patapata-reversi/",
+  "scope": "/patapata-reversi/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/patapata-reversi/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/patapata-reversi/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/patapata-reversi/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/patapata-reversi/",
+  "description": "しろねこを置いて、はさんだくろねこをひっくり返す、ひとり用のリバーシ詰めパズル。決まった手数で盤をそろえる全 40 面。",
+  "lang": "ja",
+  "categories": [
+    "games",
+    "puzzle"
+  ]
+}
