@@ -26,20 +26,8 @@ function openSheet(body: string, wire?: (root: HTMLElement, close: () => void) =
 export function openHelpSheet(): void {
   const cell = (svg: string, name: string, how: string): string => `<div class="lg-cell"><span class="lg-pic">${svg}</span><span class="lg-name">${name}</span><span class="lg-how">${how}</span></div>`;
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">
-       <li><b>● の マス</b>を タップして しろを 置く。しろで はさんだ <b>くろ</b>が ひっくり返る。</li>
-       <li>決まった <b>手数</b>で くろを ぜんぶ しろに（☆ の面は ☆ を）。足りなくなったら「もどす」。</li>
-     </ul>
-     ${demoRows()}
-     <div class="lg-grid">
-       ${cell(catSvg('w', { cls: 'lg-svg' }), 'しろ', 'じぶんの ねこ')}
-       ${cell(catSvg('b', { cls: 'lg-svg' }), 'くろ', 'ひっくり返す')}
-       ${cell(catSvg('m', { cls: 'lg-svg', pips: 2 }), 'みけ', '2 回で しろ')}
-       ${cell(catSvg('b', { cls: 'lg-svg', locked: true }), 'かぎ', 'またげる')}
-       ${cell(wallSvg('lg-svg'), 'かべ', 'おけない')}
-       ${cell(`<svg viewBox="0 0 100 100" class="lg-svg"><rect x="6" y="6" width="88" height="88" rx="14" fill="#fff6d8" stroke="#e8c15a" stroke-width="4" /><polygon points="${starPath(50, 52, 34)}" fill="#ffd45a" stroke="#b8860b" stroke-width="4" stroke-linejoin="round" /></svg>`, '☆', 'しろに する')}
-     </div>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>●のマスにしろを置いて、黒を挟んで裏返します。決まった手数で黒をすべて白にしよう。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }
