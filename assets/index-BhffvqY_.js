@@ -54,7 +54,6 @@
         <div class="home">
           <div class="home-hero">${go()}</div>
           <h1 class="home-title">ぱたぱたリバーシ</h1>
-          <p class="home-sub">しろねこでくろねこをぱたぱたひっくり返そう</p>
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">${i>0?"続きから":"始める"}</button>
             <button class="home-btn select-btn" type="button">ステージを選ぶ</button>
