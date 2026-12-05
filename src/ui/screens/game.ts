@@ -79,7 +79,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     <div class="app game-screen">
       <header class="header">
         <div class="header-row">
-          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button></div>
+          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button></div>
           <h1 class="title">ステージ ${level.id}</h1>
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
@@ -87,26 +87,26 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           </div>
         </div>
         <div class="status-bar">
-          <span class="stat"><span class="stat-label">てすう</span><span class="stat-num left-n">0</span><span class="stat-label">/ ${level.par}</span><span class="stat-extra" hidden></span></span>
+          <span class="stat"><span class="stat-label">手数</span><span class="stat-num left-n">0</span><span class="stat-label">/ ${level.par}</span><span class="stat-extra" hidden></span></span>
           <span class="stat"><span class="stat-label">${isMark ? '☆ あと' : 'くろ'}</span><span class="stat-num rest-n">0</span><span class="stat-label">${isMark ? 'こ' : '匹'}</span></span>
         </div>
       </header>
-      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。● の マスを タップして しろねこを 置く"></svg></div></div>
+      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。● のマスをタップしてしろねこを置く"></svg></div></div>
       <p class="msg" aria-live="polite"></p>
       <p class="sr-only" aria-live="polite"></p>
       <footer class="footer tools">
-        <button class="tool undo-btn" type="button" aria-label="ひとつもどす" disabled>${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="tool undo-btn" type="button" aria-label="一つ戻す" disabled>${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
       <div class="overlay game-message" hidden>
         <div class="sheet message-card">
-          <p class="message-title">${isMark ? '☆ が ぜんぶ しろに！' : 'ぜんぶ ひっくり返った！'}</p>
+          <p class="message-title">${isMark ? '☆ が全部しろに！' : '全部ひっくり返った！'}</p>
           <p class="message-stars"></p>
           <p class="message-sub"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージへ</button>
           </div>
         </div>
@@ -282,7 +282,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   };
 
   // ---- 表示 ----
-  const baseMsg = (): string => (level.id.endsWith('-1') ? WORLD_TEXT[wi]!.teach : isMark ? '☆ を ぜんぶ しろに しよう' : 'くろを ぜんぶ ひっくり返そう');
+  const baseMsg = (): string => (level.id.endsWith('-1') ? WORLD_TEXT[wi]!.teach : isMark ? '☆ を全部しろにしよう' : 'くろを全部ひっくり返そう');
   const setMsg = (text: string, note = false, ms = 0): void => {
     window.clearTimeout(noteTimer);
     msgEl.textContent = text;
@@ -321,9 +321,9 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     }
     if (stuckNow && (announce || !wasStuck)) {
       if (announce) sfx.stuck();
-      setMsg(left() <= 0 ? '手数を つかいきったよ。「もどす」で ひとつ もどろう' : 'もう そろえられないよ。「もどす」で ひとつ もどろう', true);
+      setMsg(left() <= 0 ? '手数をつかいきったよ。「戻す」で一つもどろう' : 'もう揃えられないよ。「戻す」で一つもどろう', true);
     } else if (softNow && (announce || !wasSoft)) {
-      setMsg(`ぴったりでは とどかないよ。あと ${left()} 手まで OK（★が 1 つ へる）`, true);
+      setMsg(`ぴったりでは届かないよ。あと ${left()} 手まで OK（★が 1 つへる）`, true);
     } else if (!stuckNow && !softNow && (wasStuck || wasSoft)) setMsg(baseMsg());
   };
 
@@ -357,7 +357,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         stage.appendChild(sp);
       }
     }
-    srEl.textContent = isMark ? '☆ が ぜんぶ しろに なったよ' : 'くろねこが ぜんぶ ひっくり返ったよ';
+    srEl.textContent = isMark ? '☆ が全部しろになったよ' : 'くろねこが全部ひっくり返ったよ';
     overlayTimer = window.setTimeout(() => {
       if (disposed) return;
       q('.message-stars').innerHTML = stars(st);
@@ -382,7 +382,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     for (const f of flips) order.set(f, Math.max(Math.abs(Math.floor(f / cols) - r0), Math.abs((f % cols) - c0)) - 1);
     reconcile(order);
     sfx.place(flips.length);
-    srEl.textContent = `${Math.floor(cell / cols) + 1} 行 ${(cell % cols) + 1} 列に おいた。${flips.length} 匹 ひっくり返った。のこり ${Math.max(0, left())} 手`;
+    srEl.textContent = `${Math.floor(cell / cols) + 1} 行 ${(cell % cols) + 1} 列においた。${flips.length} 匹ひっくり返った。残り ${Math.max(0, left())} 手`;
     persist();
     if (isGoal(R, s)) win();
     else checkStuck(true);
@@ -417,20 +417,20 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     if (v !== E) {
       sfx.miss();
       miss(cell);
-      setMsg(v === 9 ? 'かべには おけないよ' : 'そこには ねこが いるよ', true, 1800);
+      setMsg(v === 9 ? 'かべには置けないよ' : 'そこには猫がいるよ', true, 1800);
       return;
     }
     if (left() <= 0) {
       sfx.miss();
       miss(cell);
-      setMsg('手数が ないよ。「もどす」で もどろう', true, 2200);
+      setMsg('手数がないよ。「戻す」でもどろう', true, 2200);
       return;
     }
     const fl = flipsAt(R, s, cell);
     if (!fl.length) {
       sfx.miss();
       miss(cell);
-      setMsg('ここは はさめないよ（● の マスに おこう）', true, 2200);
+      setMsg('ここははさめないよ（● のマスにおこう）', true, 2200);
       return;
     }
     if (!stuckNow && msgEl.classList.contains('note')) setMsg(baseMsg());

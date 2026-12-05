@@ -170,7 +170,7 @@ export function heroHtml(): string {
       } else pcs += `<g transform="${tr}">${ch === 'o' ? whiteCat('normal') : blackCat('normal')}</g>`;
     }),
   );
-  return `<div class="hero" role="img" aria-label="しろねこと くろねこが ひっくり返る 盤の絵"><svg class="hero-svg" viewBox="0 0 300 300">${bg}${pcs}</svg></div>`;
+  return `<div class="hero" role="img" aria-label="しろねことくろねこがひっくり返る盤の絵"><svg class="hero-svg" viewBox="0 0 300 300">${bg}${pcs}</svg></div>`;
 }
 
 export const fromChar = (ch: string): number => CHR.indexOf(ch);

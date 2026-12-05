@@ -247,19 +247,19 @@ export const isEdge = (R: Rules, p: number): boolean => p % R.cols === 0 || p % 
 export function hintFor(R: Rules, s: Uint8Array, left: number, ex: Explorer, sol?: number[]): Hint {
   if (isGoal(R, s)) return { kind: 'done' };
   const d = left > 0 ? ex.dist(s, left) : -1;
-  if (d < 0) return { kind: 'stuck', text: 'もう そろえられないよ。「もどす」で ひとつ もどろう' };
+  if (d < 0) return { kind: 'stuck', text: 'もう揃えられないよ。「戻す」で一つもどろう' };
   const ms = legal(R, s);
   const good = ms.filter((m) => ex.win(applyAt(s, m.p, m.flips), d - 1));
-  if (!good.length) return { kind: 'stuck', text: 'もう そろえられないよ。「もどす」で ひとつ もどろう' };
+  if (!good.length) return { kind: 'stuck', text: 'もう揃えられないよ。「戻す」で一つもどろう' };
   const pick = good.find((m) => sol?.[0] === m.p) ?? good[0]!;
-  const name = isCorner(R, pick.p) ? 'かど' : isEdge(R, pick.p) ? 'はし' : 'まんなか';
+  const name = isCorner(R, pick.p) ? 'かど' : isEdge(R, pick.p) ? 'はし' : '真ん中';
   const trap = good.length < ms.length;
   return {
     kind: 'move',
     p: pick.p,
     flips: pick.flips,
     name,
-    text: `ここに おくと ${pick.flips.length} こ ひっくり返る${trap ? '。ほかの 手では 手数が ふえるよ' : ''}`,
+    text: `ここに置くと ${pick.flips.length} こひっくり返る${trap ? '。他の手では手数が増えるよ' : ''}`,
   };
 }
 
@@ -269,12 +269,12 @@ export interface WorldText {
   teach: string;
 }
 export const WORLD_TEXT: WorldText[] = [
-  { name: 'はさむ', teach: 'しろを おくと、しろで はさんだ くろが ひっくり返る。● は おける所' },
-  { name: 'かど', teach: 'かどに おくと 3 方向を ねらえるよ。かどから はじめよう' },
-  { name: 'ななめ', teach: 'ここでは ななめだけ はさめる。たて・よこは ダメ' },
-  { name: 'かべ', teach: 'かべには おけない。かべを またいで はさむのも ダメ' },
-  { name: 'かぎ', teach: 'かぎの ねこは ひっくり返らない。上は またいで はさめる' },
-  { name: 'たてよこ', teach: 'ここでは たてと よこだけ はさめる。ななめは ダメ' },
-  { name: 'ほし', teach: '☆ を ぜんぶ しろに すれば クリア。くろは のこって OK' },
-  { name: 'みけ', teach: 'みけは 2 回 はさむと しろ。1 回だと くろに かわる' },
+  { name: 'はさむ', teach: 'しろを置くと、しろではさんだくろがひっくり返る。● はおける所' },
+  { name: 'かど', teach: 'かどに置くと 3 方向をねらえるよ。かどからはじめよう' },
+  { name: '斜め', teach: 'ここでは斜めだけはさめる。縦・横はダメ' },
+  { name: '壁', teach: 'かべには置けない。壁をまたいではさむのもダメ' },
+  { name: 'かぎ', teach: 'かぎの猫はひっくり返らない。上はまたいではさめる' },
+  { name: 'たてよこ', teach: 'ここでは縦と横だけはさめる。斜めはダメ' },
+  { name: '星', teach: '☆ を全部しろにすればクリア。くろはのこって OK' },
+  { name: 'みけ', teach: 'みけは 2 回はさむとしろ。1 回だとくろにかわる' },
 ];
